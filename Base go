@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+/**
+ * @title GoToken
+ * @dev The first "Go" utility token on Base Network.
+ * Optimized for high-speed transactions and low gas fees.
+ */
+contract GoToken is ERC20, ERC20Burnable, Ownable {
+
+    // Initial Supply: 1,000,000,000 GO
+    constructor(address initialOwner) 
+        ERC20("Go", "GO") 
+        Ownable(initialOwner) 
+    {
+        _mint(initialOwner, 1000000000 * 10**decimals());
+    }
+
+    /**
+     * @dev Allows the owner to mint more tokens for ecosystem rewards.
+     * If you want a 100% fixed supply, you can delete this function.
+     */
+    function mint(address to, uint256 amount) public onlyOwner {
+        _mint(to, amount);
+    }
+}
